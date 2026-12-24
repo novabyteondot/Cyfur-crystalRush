@@ -1,6 +1,6 @@
 # Cyfur · Crystal Rush
 
-A touch-friendly match-three game with ten stages, a travelling fox and a temple guardian.
+A touch-friendly match-three game with ten stages, a travelling Cyfur and a temple guardian.
 
 Swap adjacent crystals by tapping or swiping. Make a row of four for a line clear, five for a rainbow, or a T or L for a bomb. Clear 36 gems to charge Flux. Stars and progress are saved in the browser.
 
