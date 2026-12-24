@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Cyfur · Crystal Rush</title>
+<style>
+@font-face{font-family:Round;src:url(font.woff2)}*{box-sizing:border-box;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#screen{position:fixed;overflow:hidden;box-sizing:border-box;inset:0;width:100%;height:100%;height:100dvh;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#safe{position:relative;width:100%;height:100%}
+body{height:100dvh;margin:0;overflow:hidden;background:#47c6ef url(sky.png) center/cover no-repeat;touch-action:manipulation;font:38px Round,sans-serif;color:#fff9ed}
+main{width:941px;height:1672px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--scale,0.25));transform-origin:center;visibility:hidden}
+main>*{position:absolute}img{width:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 9% 91%,transparent)}
+#frame{inset:0;background:url(art.png);clip-path:polygon(0 27%,24% 27%,24% 29%,70% 29%,70% 27%,100% 27%,100% 84%,0 84%)}
+#head{inset:0;background:url(art.png);clip-path:polygon(0 19%,1% 17%,2% 16%,5% 14%,10% 12%,16% 12%,23% 16%,24% 25%,24% 27%,0 27%)}
+#panel{inset:0;background:url(art.png);clip-path:inset(12% 0 74.5% 74% round 54px)}
+button,output{position:absolute;display:grid;place-items:center;color:inherit;font:inherit;text-shadow:0 5px 4px #040d23,0 2px #272035;-webkit-text-stroke:1px currentColor;border:none;background:none;padding:0}
+button{cursor:pointer}button:active{scale:.95}button:focus-visible{outline:5px solid white;border-radius:50px}
+#level{top:25px;left:360px;width:217px;height:51px;background:linear-gradient(#1b2c48,#10192e);font-size:45px;border-radius:18px}
+#pause{right:11px;top:4px;width:106px;height:106px;background:url(art.png) -824px -4px;border-radius:100%}
+#moves{top:282px;left:50px;width:141px;height:95px;border-radius:36px;background:radial-gradient(#242e45,#152039);font-size:85px;line-height:1}
+.goal{left:726px;width:182px;height:60px;background:linear-gradient(110deg,#172d50,#0c1933);border-radius:18px;display:flex;align-items:center;justify-content:space-evenly;font-size:45px}
+.goal canvas{width:62px;height:62px}
+#board{left:46px;top:494px;width:850px;height:852px;overflow:hidden;border-radius:26px;background:#1b3153;touch-action:none}
+#board canvas,#cells{position:absolute;inset:0;width:100%;height:100%}
+#cells{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);gap:4px;padding:2px}
+i{border-radius:16px;background:linear-gradient(145deg,#0c1c34,#172d50);box-shadow:inset 0 5px 10px #060d2259}
+i:nth-child(2n){background:#122643}
+i.pick{background:#387f9a;box-shadow:inset 0 0 0 6px #fff8bc,inset 0 0 20px #ffc125}
+i.hint{animation:hint 1s infinite alternate}
+@keyframes hint{to{box-shadow:inset 0 0 0 5px #79ffff,inset 0 0 30px #47d2ff}}
+.tool{width:193px;height:202px;top:1410px;border-radius:50%;background-image:url(art.png);clip-path:inset(0 round 46% 46% 18% 46%)}
+.tool.on{animation:pulse .48s infinite alternate}
+@keyframes pulse{to{scale:1.08;filter:brightness(1.25)}}
+.tool span{position:absolute;right:6px;bottom:9px;background:radial-gradient(at 38% 22%,#79dc15,#237204 75%);border-radius:50%;width:59px;height:59px;border:4px solid #ffc745;line-height:51px}
+.tool:disabled{filter:grayscale(1) brightness(.7)}
+#toast{top:1395px;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:#071931f7;padding:10px 32px;border:4px solid #ffcd58;border-radius:50px;pointer-events:none;display:none;font-size:34px}
+#cover{inset:0;display:none;align-items:center;justify-content:center;background:#04122cbf;backdrop-filter:blur(8px);border-radius:55px}
+article{width:760px;padding:52px 42px;text-align:center;border-radius:72px;background:linear-gradient(#274b79,#091831);border:10px solid #ffce58;box-shadow:inset 0 0 0 6px #b2600c,0 26px 46px #00143e91}
+article button{position:relative;margin:24px auto 0;width:90%;background:linear-gradient(#37bbff,#1457be);border:6px solid #88e9ff;border-radius:55px;box-shadow:0 8px #071337;height:94px}
+article button:first-of-type{background:linear-gradient(#98e928,#2b970b);border-color:#dcff85}
+h1{margin:0;color:#ffdf69;font-size:66px;text-shadow:0 6px #723609}p{font-size:35px;line-height:1.4}small{letter-spacing:4px;color:#8afcff}
+#map{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0}#map button{font-size:32px}#map button:disabled{opacity:.38}
+.spark{position:absolute;pointer-events:none;color:#fff799;text-shadow:0 0 14px orange;z-index:2}
+</style><link rel="stylesheet" href="v2.css"><link rel="preload" href="poses.png" as="image"></head><body>
+<div id="screen"><div id="safe"><main>
+<img id="art" hidden src="art.png" alt="">
+<section id="game">
+<div id="hero"></div><img id="flux" src="flux.png" alt="Flux">
+<div id="frame"></div>
+<button id="level" class="plate" aria-label="Adventure map"></button><button id="pause" aria-label="Pause"></button>
+<div id="dial" class="plate">MOVES<output id="moves"></output></div>
+<div id="goals" class="plate">GOALS<output class="goal"></output><output class="goal"></output></div>
+<button id="charge" aria-label="Flux power"><span></span></button><div id="guardian"></div><div id="points"></div><div id="boss"><b></b><span></span></div>
+<div id="board" aria-label="Match three crystals"><div id="cells"></div><canvas id="pieces"></canvas><canvas id="effects" width="850" height="850"></canvas></div>
+<div id="toast" role="status"></div></section>
+<section id="home">
+<div class="logo"><strong>CYFUR</strong><div>Crystal Rush</div></div>
+<div id="landing"><img src="hero.png" alt="Cyfur holding a crystal"><span>✦</span><span>✦</span><span>✦</span></div><img class="pet" src="flux.png" alt="">
+<button class="play" id="go">PLAY</button>
+<button id="daily">Daily gift</button></section>
+<section id="atlas"><div id="scroll"><div id="land"></div></div>
+<nav><button id="back" class="plate" aria-label="Home">⌂</button><output id="balance" class="plate"></output><button id="gear" class="plate" aria-label="Settings">⚙</button></nav>
+<button id="continue" class="play"></button></section>
+<section id="cover"></section><button id="options" class="plate" aria-label="Settings">⚙</button>
+</main></div></div><script src="engine.js"></script><script src="render.js"></script><script src="game.js"></script></body></html>
